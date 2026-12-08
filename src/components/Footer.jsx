@@ -1,34 +1,35 @@
+import { motion } from "framer-motion";
 import { FaLinkedin } from "react-icons/fa";
 
 const Footer = () => (
-  <footer>
-
-    <p style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "5px" }}>
-      Feito por<b>Caique Petris!</b>
-      <a
+  <motion.footer
+    initial={{ opacity: 0, y: 16 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ type: "spring", stiffness: 120, damping: 18, delay: 0.35 }}
+  >
+    <motion.p
+      className="footer-content"
+      whileHover={{ y: -1 }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+    >
+      Feito por{" "}
+      <strong className="footer-author">
+        Caique Petris!
+      </strong>
+      <motion.a
         href="https://www.linkedin.com/in/caiquepetris/"
         target="_blank"
         rel="noopener noreferrer"
-        style={{
-          textDecoration: "none",
-          color: "#0077b5",
-          display: "inline-flex",
-          alignItems: "center",
-          transition: "transform 0.2s ease, color 0.2s ease",
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.transform = "scale(1.2)";
-          e.currentTarget.style.color = "#005a87";
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.transform = "scale(1)";
-          e.currentTarget.style.color = "#0077b5";
-        }}
+        aria-label="LinkedIn de Caique Petris"
+        className="footer-linkedin"
+        whileHover={{ scale: 1.25, rotate: -6 }}
+        whileTap={{ scale: 0.9, rotate: 0 }}
+        transition={{ type: "spring", stiffness: 400, damping: 15 }}
       >
         <FaLinkedin size={24} />
-      </a>
-    </p>
-  </footer>
+      </motion.a>
+    </motion.p>
+  </motion.footer>
 );
 
 export default Footer;
